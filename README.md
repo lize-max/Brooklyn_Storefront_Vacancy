@@ -187,7 +187,7 @@ To reproduce the results using the repository snapshot, download the Brooklyn CS
 
 ### Project website
 
-- **GitHub Pages** · Link pending
+- [GitHub Pages project website](https://lize-max.github.io/Brooklyn_Storefront_Vacancy/)
 - [GitHub repository](https://github.com/lize-max/Brooklyn_Storefront_Vacancy)
 
 ## Data sources
