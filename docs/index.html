@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A DS 201 project by Zetong Li on ranking Brooklyn storefronts for next-year vacancy risk.">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Brooklyn Storefront Vacancy | Zetong Li</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ee;
+      --white: #fffdf7;
+      --ink: #172925;
+      --muted: #455b54;
+      --rule: #d9ded1;
+      --teal: #16675c;
+      --dark: #19352e;
+      --lime: #ceeb9d;
+      --pale: #edf2e4;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 var(--sans);
+    }
+    a { color: var(--teal); text-underline-offset: .19em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #a65a19;
+      outline-offset: 4px;
+    }
+    button { font: inherit; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 {
+      color: var(--ink);
+      font: 400 clamp(2.85rem, 5.2vw, 5.7rem)/.95 var(--serif);
+      letter-spacing: -.025em;
+    }
+    h2 { font-size: clamp(2.65rem, 4vw, 4.4rem); }
+    h3 { font-size: 1.13rem; line-height: 1.28; }
+    .frame { width: min(1160px, calc(100% - 80px)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      top: .5rem;
+      left: .5rem;
+      z-index: 10;
+      padding: .45rem .8rem;
+      background: var(--ink);
+      color: white;
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: translateY(0); }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.6rem; }
+    nav a { color: var(--muted); font-size: .91rem; font-weight: 600; text-decoration: none; }
+    nav a:hover { color: var(--ink); text-decoration: underline; }
+    .hero {
+      padding-block: clamp(3.1rem, 7.5vw, 6.1rem) 3.8rem;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: clamp(1.8rem, 5vw, 4.8rem);
+      align-items: center;
+    }
+    .byline {
+      margin-bottom: .95rem;
+      color: var(--teal);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    h1 em { color: var(--teal); font-weight: 400; }
+    .hero .intro {
+      max-width: 33rem;
+      margin-top: 1.45rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+    }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.35rem; margin-top: 1.65rem; }
+    .primary {
+      display: inline-block;
+      padding: .66rem 1.12rem;
+      border-radius: 6px;
+      background: var(--teal);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .primary:hover { background: #104f46; }
+    .secondary { font-weight: 700; }
+    .scorecard {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.4rem, 3.1vw, 2.4rem);
+      border-radius: 18px;
+      background: var(--dark);
+      color: white;
+    }
+    .scorecard .period { color: var(--lime); font-size: .85rem; font-weight: 700; }
+    .scorecard h2 { margin-top: .52rem; color: white; font-size: clamp(2.1rem, 3.3vw, 3.5rem); }
+    .scorecard .chart { margin-top: 1.45rem; }
+    .bar-line + .bar-line { margin-top: .95rem; }
+    .bar-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: .25rem;
+      font-size: .91rem;
+    }
+    .bar-label strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .track {
+      height: .62rem;
+      overflow: hidden;
+      background: #477066;
+      border-radius: 999px;
+    }
+    .fill {
+      width: var(--fill);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--lime);
+    }
+    .scorecard .random { background: #a2bdb1; }
+    .scorecard figcaption {
+      margin-top: 1.2rem;
+      color: #e3eee2;
+      font-size: .88rem;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--rule);
+      margin: 0 0 1.2rem;
+    }
+    .metrics > div { padding: 1.35rem 1.2rem 1.3rem 0; }
+    .metrics > div + div { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
+    .metrics dt { font: 400 clamp(2.4rem, 4vw, 3.9rem)/.98 var(--serif); color: var(--teal); }
+    .metrics dd { margin: .3rem 0 0; color: var(--muted); line-height: 1.4; }
+    .section { padding-block: clamp(3rem, 6vw, 5.15rem); scroll-margin-top: 1rem; }
+    .section-head { max-width: 46rem; margin-bottom: 2rem; }
+    .section-head p { margin-top: .85rem; max-width: 40rem; color: var(--muted); }
+    .method-grid, .finding-grid, .use-grid, .resource-grid { display: grid; gap: 1.25rem; }
+    .method-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .method-grid article {
+      border-top: 2px solid var(--teal);
+      padding: 1rem 1.1rem 1.15rem 0;
+    }
+    .method-grid p { color: var(--muted); margin-top: .55rem; font-size: .96rem; }
+    .years { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1.1rem; }
+    .years div { padding: .82rem 1rem; border-radius: 8px; background: var(--pale); }
+    .years strong { display: block; font-size: .83rem; color: var(--teal); }
+    .years span { display: block; font-weight: 700; font-size: .92rem; }
+    .band { background: var(--pale); border-block: 1px solid var(--rule); }
+    .finding-grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: clamp(1.2rem, 2.4vw, 1.6rem);
+      min-width: 0;
+    }
+    .card .context { margin-top: .45rem; color: var(--muted); font-size: .93rem; }
+    .card .chart { margin-block: 1.25rem 1rem; }
+    .card .track { background: #e1e8dc; }
+    .card .fill { background: var(--teal); }
+    .card .fill.secondary-fill { background: #839b88; }
+    .card figcaption { color: var(--muted); font-size: .9rem; }
+    .wide { margin-top: 1.25rem; }
+    .budget-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1.8rem; align-items: start; }
+    .budget-controls { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: 1rem; }
+    .budget-controls button {
+      border: 1px solid var(--rule);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: .4rem .72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .budget-controls [aria-pressed="true"] { background: var(--dark); color: white; border-color: var(--dark); }
+    .budget-controls button:hover:not([aria-pressed="true"]) { background: var(--pale); }
+    .budget-status { font-size: .94rem; color: var(--muted); min-height: 3rem; }
+    .budget-layout .chart { margin-top: .1rem; }
+    .table-scroll { overflow-x: auto; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .91rem; font-variant-numeric: tabular-nums; }
+    th, td { border-bottom: 1px solid var(--rule); padding: .56rem .6rem; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--muted); font-weight: 600; }
+    tbody [data-selected="true"] { background: var(--pale); }
+    .use-grid { grid-template-columns: 1.05fr .95fr; align-items: stretch; }
+    .steps { margin: .8rem 0 0; padding-left: 1.15rem; }
+    .steps li { padding-left: .35rem; }
+    .steps li + li { margin-top: .55rem; }
+    .note { margin-top: .8rem; color: var(--muted); }
+    .resource-grid { grid-template-columns: repeat(3, 1fr); }
+    .resource-grid a, .video-entry {
+      display: block;
+      padding: .95rem 1.1rem;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--white);
+    }
+    .resource-grid a { color: var(--teal); font-weight: 700; text-decoration: none; }
+    .resource-grid a:hover { border-color: var(--teal); }
+    .resource-grid a span, .video-entry span { display: block; color: var(--muted); font-weight: 400; font-size: .9rem; }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin-top: .85rem; }
+    .closing { margin-top: 1.5rem; color: var(--muted); font-size: .9rem; }
+    footer { border-top: 1px solid var(--rule); padding-block: 1.2rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 840px) {
+      .frame { width: min(calc(100% - 44px), 660px); }
+      .hero, .finding-grid, .budget-layout, .use-grid { grid-template-columns: 1fr; }
+      .header-inner { align-items: flex-start; flex-direction: column; gap: .5rem; padding-block: .9rem; }
+      nav { gap: .25rem 1rem; }
+      .hero { padding-top: 3rem; padding-bottom: 2.2rem; }
+      .scorecard { min-height: 0; }
+    }
+    @media (max-width: 560px) {
+      .frame { width: calc(100% - 32px); }
+      .method-grid, .years, .resource-grid, .video-grid { grid-template-columns: 1fr; }
+      .method-grid { gap: .5rem; }
+      .metrics > div { padding: 1rem .45rem .9rem 0; }
+      .metrics > div + div { padding-left: .45rem; }
+      .metrics dd { font-size: .78rem; }
+      .metrics dt { font-size: 2.4rem; }
+      table { min-width: 390px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="#main">Brooklyn storefront study</a>
+      <nav aria-label="Project sections">
+        <a href="#method">Data &amp; method</a>
+        <a href="#findings">Findings</a>
+        <a href="#next-steps">Next steps</a>
+        <a href="#resources">Project links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="frame">
+      <section class="hero" aria-labelledby="project-title">
+        <div>
+          <p class="byline">Zetong Li · DS 201 Final Project</p>
+          <h1 id="project-title">Predicting next-year storefront vacancy <em>in Brooklyn</em></h1>
+          <p class="intro">If a neighborhood team can review only one in five storefronts, can a model help it find more of the locations that will become vacant?</p>
+          <div class="actions">
+            <a class="primary" href="#findings">Explore the findings</a>
+            <a class="secondary" href="https://colab.research.google.com/github/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefront_Vacancy.ipynb">Open in Colab ↗</a>
+          </div>
+        </div>
+        <figure class="scorecard">
+          <p class="period">Held-out test · 2024 to 2025</p>
+          <h2>Vacancies found with the same review budget</h2>
+          <div class="chart" role="img" aria-label="With 1,201 reviews, the model found 28 vacancies. A random list would find 19.2 on average.">
+            <div class="bar-line">
+              <div class="bar-label"><span>Model ranking</span><strong>28</strong></div>
+              <div class="track"><div class="fill" style="--fill: 93.33%"></div></div>
+            </div>
+            <div class="bar-line">
+              <div class="bar-label"><span>Random selection</span><strong>19.2 expected</strong></div>
+              <div class="track"><div class="fill random" style="--fill: 64%"></div></div>
+            </div>
+          </div>
+          <figcaption>Each strategy uses the same 1,201 reviews. The model captured 28 of the 96 observed vacancies.</figcaption>
+        </figure>
+      </section>
+      <dl class="metrics" aria-label="Test set summary">
+        <div><dt>6,008</dt><dd>Matched storefronts in the test set</dd></div>
+        <div><dt>29.2%</dt><dd>Share of observed vacancies captured</dd></div>
+        <div><dt>2.3%</dt><dd>Share of reviews that found a vacancy</dd></div>
+      </dl>
+
+      <section id="method" class="section" aria-labelledby="method-title">
+        <div class="section-head">
+          <h2 id="method-title">How the model was tested</h2>
+          <p>The project starts with 114,089 Brooklyn storefront filings from the New York City Department of Finance. Each prediction asks about a storefront occupied or leased at one year-end and its reported status the following December.</p>
+        </div>
+        <div class="method-grid">
+          <article>
+            <h3>Match storefronts across years</h3>
+            <p>Combine tax lot, address, and unit. Keep unique matches with a known next-December outcome for training and testing.</p>
+          </article>
+          <article>
+            <h3>Build baseline predictors</h3>
+            <p>Use earlier occupancy, reported construction, and vacancy patterns reported for the same lot or ZIP code by year-end.</p>
+          </article>
+          <article>
+            <h3>Compare models on a later year</h3>
+            <p>Logistic regression located the most vacancies at the specified budget on the validation set. The following transition served as the final test.</p>
+          </article>
+        </div>
+        <div class="years" aria-label="Time-based model split">
+          <div><strong>Training</strong><span>2021 → 2022 and 2022 → 2023</span></div>
+          <div><strong>Validation</strong><span>2023 → 2024</span></div>
+          <div><strong>Final test</strong><span>2024 → 2025</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="band">
+      <section id="findings" class="frame section" aria-labelledby="findings-title">
+        <div class="section-head">
+          <h2 id="findings-title">What the analysis found</h2>
+          <p>Prior vacancy was associated with a higher future vacancy rate in training. In the held-out year, ranking helped find more vacancies, while most reviewed storefronts remained occupied.</p>
+        </div>
+        <div class="finding-grid">
+          <figure class="card">
+            <h3>Earlier vacancy signaled higher risk</h3>
+            <p class="context">Next-year vacancy rate among matched training records, grouped by earlier reported status.</p>
+            <div class="chart" role="img" aria-label="The vacancy rate was 2.2% after earlier occupancy, 2.7% with unobserved earlier status, and 6.7% after earlier vacancy.">
+              <div class="bar-line">
+                <div class="bar-label"><span>Previously occupied</span><strong>2.2%</strong></div>
+                <div class="track"><div class="fill secondary-fill" style="--fill: 27.5%"></div></div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-label"><span>Earlier status unknown</span><strong>2.7%</strong></div>
+                <div class="track"><div class="fill secondary-fill" style="--fill: 33.75%"></div></div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-label"><span>Previously vacant</span><strong>6.7%</strong></div>
+                <div class="track"><div class="fill" style="--fill: 83.75%"></div></div>
+              </div>
+            </div>
+            <figcaption>The previously vacant group contains 223 observations. This is a descriptive result.</figcaption>
+          </figure>
+          <figure class="card">
+            <h3>Follow-up coverage changed by year</h3>
+            <p class="context">Share of eligible occupied storefronts with a known next-December status.</p>
+            <div class="chart" role="img" aria-label="Matching coverage was 69.8%, 36.0%, 49.3%, and 79.7% for the four historical transitions.">
+              <div class="bar-line">
+                <div class="bar-label"><span>2021 to 2022</span><strong>69.8%</strong></div>
+                <div class="track"><div class="fill" style="--fill: 69.8%"></div></div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-label"><span>2022 to 2023</span><strong>36.0%</strong></div>
+                <div class="track"><div class="fill" style="--fill: 36%"></div></div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-label"><span>2023 to 2024</span><strong>49.3%</strong></div>
+                <div class="track"><div class="fill" style="--fill: 49.3%"></div></div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-label"><span>2024 to 2025</span><strong>79.7%</strong></div>
+                <div class="track"><div class="fill" style="--fill: 79.7%"></div></div>
+              </div>
+            </div>
+            <figcaption>These percentages apply to locations with a usable baseline match key.</figcaption>
+          </figure>
+        </div>
+
+        <div class="card wide">
+          <div class="budget-layout">
+            <div>
+              <h3>What changes with a smaller shortlist?</h3>
+              <p class="context">Select a review budget to compare the model with a random list of the same size in the held-out cohort.</p>
+              <div class="budget-controls" role="group" aria-label="Review budget">
+                <button type="button" data-budget="5" aria-pressed="false">Top 5%</button>
+                <button type="button" data-budget="10" aria-pressed="false">Top 10%</button>
+                <button type="button" data-budget="20" aria-pressed="true">Top 20%</button>
+              </div>
+              <p class="budget-status" id="budget-status" aria-live="polite">1,201 reviews found 28 vacancies. Precision was 2.3% and recall was 29.2%.</p>
+            </div>
+            <div class="chart" id="budget-chart" role="img" aria-label="The model found 28 vacancies. Random selection would find 19.2 on average.">
+              <div class="bar-line">
+                <div class="bar-label"><span>Vacancies found by the model</span><strong id="budget-model">28</strong></div>
+                <div class="track"><div class="fill" id="budget-model-fill" style="--fill: 93.33%"></div></div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-label"><span>Expected random vacancies</span><strong id="budget-random">19.2</strong></div>
+                <div class="track"><div class="fill secondary-fill" id="budget-random-fill" style="--fill: 64%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Review budget results">
+            <table aria-label="Historical results at each review budget">
+              <thead>
+                <tr><th scope="col">Shortlist</th><th scope="col">Reviews</th><th scope="col">Vacancies found</th><th scope="col">Precision</th><th scope="col">Recall</th></tr>
+              </thead>
+              <tbody>
+                <tr data-row="5"><th scope="row">Top 5%</th><td>300</td><td>6</td><td>2.0%</td><td>6.25%</td></tr>
+                <tr data-row="10"><th scope="row">Top 10%</th><td>600</td><td>15</td><td>2.5%</td><td>15.6%</td></tr>
+                <tr data-row="20" data-selected="true"><th scope="row">Top 20%</th><td>1,201</td><td>28</td><td>2.3%</td><td>29.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="frame">
+      <section id="next-steps" class="section" aria-labelledby="next-title">
+        <div class="section-head">
+          <h2 id="next-title">Start with a small pilot</h2>
+          <p>The ranking identified more historical vacancies with the same budget. The 2.3% hit rate still makes field verification essential.</p>
+        </div>
+        <div class="use-grid">
+          <article class="card">
+            <h3>Measure how many visits find a vacancy</h3>
+            <ol class="steps">
+              <li>Choose a ranked list and a random list of the same size.</li>
+              <li>Verify storefront status and record outcomes consistently.</li>
+              <li>Compare confirmed vacancies per 100 reviews.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Use 2026 scores to plan the pilot</h3>
+            <p class="note">The notebook scores 7,730 storefronts that were occupied at the end of 2025 and flags the highest-ranked 1,546. The December 2026 forecast can be evaluated against the next year-end filings.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="resources" class="section" aria-labelledby="resource-title">
+        <div class="section-head">
+          <h2 id="resource-title">Project materials</h2>
+          <p>Run the analysis, inspect the Brooklyn data, or read the full report.</p>
+        </div>
+        <div class="resource-grid">
+          <a href="https://colab.research.google.com/github/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefront_Vacancy.ipynb">Open in Google Colab ↗<span>Runnable notebook and recorded outputs</span></a>
+          <a href="https://github.com/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefronts.csv">View the Brooklyn CSV ↗<span>Filtered records from the city registry</span></a>
+          <a href="https://github.com/lize-max/Brooklyn_Storefront_Vacancy#readme">Read the project report ↗<span>Data preparation, model comparison, and error analysis</span></a>
+        </div>
+        <div class="video-grid" aria-label="Project videos">
+          <div class="video-entry"><strong>Tutorial walkthrough</strong><span>YouTube link pending</span></div>
+          <div class="video-entry"><strong>Presentation of findings</strong><span>YouTube link pending</span></div>
+        </div>
+        <p class="closing">Data provided by the New York City Department of Finance. <a href="https://data.cityofnewyork.us/d/92iy-9c3n">Storefronts Reported Vacant or Not</a>.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="frame">Zetong Li · DS 201 Final Project</div>
+  </footer>
+
+  <script>
+    const budgets = {
+      5: { reviews: 300, observed: 6, expected: 4.8, precision: "2.0%", recall: "6.25%" },
+      10: { reviews: 600, observed: 15, expected: 9.6, precision: "2.5%", recall: "15.6%" },
+      20: { reviews: 1201, observed: 28, expected: 19.2, precision: "2.3%", recall: "29.2%" },
+    };
+    const buttons = Array.from(document.querySelectorAll("[data-budget]"));
+    const rows = Array.from(document.querySelectorAll("[data-row]"));
+    const budgetChart = document.getElementById("budget-chart");
+    const budgetStatus = document.getElementById("budget-status");
+    const modelCount = document.getElementById("budget-model");
+    const randomCount = document.getElementById("budget-random");
+    const modelFill = document.getElementById("budget-model-fill");
+    const randomFill = document.getElementById("budget-random-fill");
+
+    function selectBudget(key) {
+      const budget = budgets[key];
+      buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.budget === key));
+      rows.forEach(row => { row.dataset.selected = row.dataset.row === key; });
+      modelCount.textContent = budget.observed;
+      randomCount.textContent = budget.expected.toFixed(1);
+      modelFill.style.setProperty("--fill", (100 * budget.observed / 30) + "%");
+      randomFill.style.setProperty("--fill", (100 * budget.expected / 30) + "%");
+      budgetChart.setAttribute("aria-label",
+        "The model found " + budget.observed + " vacancies. Random selection would find " +
+        budget.expected.toFixed(1) + " on average.");
+      budgetStatus.textContent = budget.reviews.toLocaleString("en-US") + " reviews found " +
+        budget.observed + " vacancies. Precision was " + budget.precision + " and recall was " + budget.recall + ".";
+    }
+    buttons.forEach(button => button.addEventListener("click", () => selectBudget(button.dataset.budget)));
+  </script>
+</body>
+</html>
