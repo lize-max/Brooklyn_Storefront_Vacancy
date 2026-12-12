@@ -6,7 +6,7 @@ DS 201 Final Project
 
 This project uses New York City's storefront registry to identify Brooklyn storefronts that may be vacant at the next year-end. It asks whether a neighborhood development team with a fixed review budget can find more future vacancies by using a model than by choosing locations at random. The notebook shows the workflow from cleaning annual filings to producing a ranked list for December 2026.
 
-- [Open the notebook in Google Colab](https://colab.research.google.com/github/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefront_Vacancy.ipynb)
+- [Open the notebook in Google Colab](https://drive.google.com/file/d/1USIuINO14A5cuXYXHmsxuHnblET0lnob/view?usp=sharing)
 - [View the Python notebook on GitHub](https://github.com/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefront_Vacancy.ipynb)
 - [View the Brooklyn storefront CSV](https://github.com/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefronts.csv)
 
