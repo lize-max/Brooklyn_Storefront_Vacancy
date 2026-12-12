@@ -9,6 +9,7 @@ This project uses New York City's storefront registry to identify Brooklyn store
 - [Open the notebook in Google Colab](https://colab.research.google.com/drive/1USIuINO14A5cuXYXHmsxuHnblET0lnob#scrollTo=5595a749))
 - [View the Python notebook on GitHub](https://github.com/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefront_Vacancy.ipynb)
 - [View the Brooklyn storefront CSV](https://github.com/lize-max/Brooklyn_Storefront_Vacancy/blob/main/Brooklyn_Storefronts.csv)
+[**View the Project Website (GitHub Pages)**](https://lize-max.github.io/Brooklyn_Storefront_Vacancy/)
 
 ## Contents
 
