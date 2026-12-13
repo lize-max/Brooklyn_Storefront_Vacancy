@@ -183,8 +183,8 @@ To reproduce the results using the repository snapshot, download the Brooklyn CS
 
 ### Tutorial and presentation videos
 
-- **Tutorial walkthrough** · YouTube link pending
-- **Presentation of findings** · YouTube link pending
+- **Tutorial walkthrough** · https://youtu.be/Y_WvAgTmsDw
+- **Presentation of findings** · https://youtu.be/QTY0qfHDd98
 
 ### Project website
 
